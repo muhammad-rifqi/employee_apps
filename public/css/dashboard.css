@@ -1,0 +1,89 @@
+ * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      background: #f4f6f9;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+       background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+    }
+
+    .sidebar h2 {
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      font-size: 18px;
+    }
+
+    .menu {
+      list-style: none;
+    }
+
+    .menu li {
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .menu a {
+      display: block;
+      padding: 14px 20px;
+      color: #ecf0f1;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .menu a:hover {
+      background: #34495e;
+    }
+
+    /* Submenu */
+    .submenu {
+      list-style: none;
+      background: #34495e;
+      display: none;
+    }
+
+    .submenu a {
+      padding-left: 40px;
+      font-size: 14px;
+    }
+
+     .submenu a:hover {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    /* Show submenu */
+    .menu li.active .submenu {
+      display: block;
+       background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    /* Content */
+    .content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .header {
+      background: #fff;
+      padding: 15px 20px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }

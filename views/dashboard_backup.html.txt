@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CMS Dashboard</title>
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/tree.css">
+</head>
+
+<body>
+    <script src="./js/sidebar.js"></script>
+
+    <div class="sidebar">
+        <h2>CMS Panel</h2>
+        <ul id="panel_menu" class="tree-menu">
+
+        </ul>
+    </div>
+
+
+    <div class="content">
+        <div class="header">
+            <h3>Dashboard</h3>
+        </div>
+
+        <div class="card">
+            <p>Selamat datang <span id="namapengguna"></span> [ <span id="jabatanpengguna"> </span> ] di CMS Dashboard.
+            </p>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <script src="./js/toggle.js"></script>
+    <script>
+        document.getElementById("namapengguna").innerHTML = `<b>${cookie["nama"]}</b>`;
+        document.getElementById("jabatanpengguna").innerHTML = `<b>${cookie["role_name"]}</b>`;
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).on('click', '.tree-menu .has-child > a', function (e) {
+            e.preventDefault();
+
+            const parentLi = $(this).parent();
+
+            parentLi.toggleClass('open');
+            parentLi.children('ul').slideToggle(200);
+        });
+
+        fetch('/api/menu_tree', {
+            method: 'GET',
+            headers: {
+                'Authorization': 'Bearer ' + cookie['access_token']
+            }
+        }).then(response => response.json())
+            .then((data) => {
+                if (data.message === 'Token_Expired' || data.message === 'Token_tidak_ada' || data.message === 'Token_tidak_valid') {
+                    window.location.href = '/logout';
+                }
+                var a = ``;
+                for (i = 0; i < data.length; i++) {
+                    a += `<li class="has-child">
+                            <a href="${data[i].url}">${data[i].name}</a>
+                            <ul class="submenu">`;
+                    for (j = 0; j < data[i].menu2.length; j++) {
+                        a += `<li class="has-child">
+                                <a href="${data[i].menu2[j].url}">${data[i].menu2[j].name}</a>
+                                <ul class="submenu">`;
+                        for (k = 0; k < data[i].menu2[j].menu3.length; k++) {
+                            a += `  <li class="has-child">
+                                    <a href="${data[i].menu2[j].menu3[k].url}">${data[i].menu2[j].menu3[k].name}</a>
+                                    <ul class="submenu">`;
+                            for (l = 0; l < data[i].menu2[j].menu3[k].menu4.length; l++) {
+                                a += `      <li class="has-child">
+                                                <a href="${data[i].menu2[j].menu3[k].menu4[l].url}">${data[i].menu2[j].menu3[k].menu4[l].name}</a>
+                                            </li>`;
+                            }
+                            a += `</ul>
+                                </li>`;
+                        }
+                        a += `  </ul> 
+                             </li>`;
+                    }
+                    a += `</ul> 
+                        </li>`;
+                }
+                     a += `<li>
+                            <a onclick="logout()">&#8592; Logout</a>
+                          </li>`;
+                $('#panel_menu').html(a);
+            })
+            .catch(err => console.error(err));
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+.tree-menu,
+.tree-menu ul {
+    list-style: none;
+    padding-left: 20px;
+    margin: 0;
+}
+
+.tree-menu ul {
+    display: none; /* default tertutup */
+}
+
+.tree-menu li {
+    position: relative;
+    margin: 5px 0;
+}
+
+.tree-menu a {
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.tree-menu .has-child > a::before {
+    content: "▶";
+    display: inline-block;
+    margin-right: 6px;
+    transition: transform 0.2s;
+}
+
+.tree-menu .open > a::before {
+    transform: rotate(90deg);
+}

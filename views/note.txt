@@ -1,0 +1,62 @@
+select * from public.users left join public.role_user on public.users.id = public.role_user.users_id left join public.roles on public.role_user.role_id = public.roles.id
+select *,roles.id as jabatan from users left join role_user on users.id = role_user.users_id left join roles on role_user.role_id = roles.id where  email = 'muhammad45rifki@gmail.com' AND roles.id = '3'
+
+const menu_tree = async (req, res) => {
+    const sql = await executeQuery(`
+        WITH RECURSIVE menu_tree AS (
+    SELECT
+        m.id,
+        m.menu_name,
+        m.menu_url,
+        m.parent_id
+    FROM menus m
+    JOIN role_menus rm ON rm.menu_id::integer = m.id
+    WHERE rm.role_id = $1
+      AND m.parent_id IS NULL
+
+    UNION ALL
+
+    SELECT
+        c.id,
+        c.menu_name,
+        c.menu_url,
+        c.parent_id
+    FROM menus c
+    JOIN role_menus rm ON rm.menu_id::integer = c.id
+    JOIN menu_tree mt ON c.parent_id::integer = mt.id
+    WHERE rm.role_id = $1
+),
+menu_json AS (
+    SELECT
+        id,
+        parent_id,
+        jsonb_build_object(
+            'id', id,
+            'menu_name', menu_name,
+            'menu_url', menu_url,
+            'children', '[]'::jsonb
+        ) AS node
+    FROM menu_tree
+)
+SELECT jsonb_agg(build_tree.node) AS menus
+FROM (
+    SELECT
+        parent.node ||
+        jsonb_build_object(
+            'children',
+            (
+                SELECT jsonb_agg(child.node)
+                FROM menu_json child
+                WHERE child.parent_id::integer = parent.id
+            )
+        ) AS node
+    FROM menu_json parent
+    WHERE parent.parent_id IS NULL
+) build_tree;
+`, [2]);
+    res.status(200).json({ "success": "true", "data": sql })
+}
+
+app.get('/api/menu_tree', auth, db.menu_tree);
+
+

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Akses Login</title>
+    <style>
+        body{
+             background: linear-gradient(135deg, #667eea, #764ba2);
+             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        button{
+            width: 200px;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 align="center">Silahkan Pilih Masuk Sebagai : </h1>
+    <p id="status_employee" align="center"></p>
+</body>
+<script>
+    let cookiess = {};
+    const cookiesArr = document.cookie.split("; ");
+
+    for (const c of cookiesArr) {
+        const eqIndex = c.indexOf("=");
+        const key = c.substring(0, eqIndex);
+        const value = c.substring(eqIndex + 1);
+
+        // decode dulu
+        const decodedValue = decodeURIComponent(value);
+
+        try {
+            cookiess[key] = JSON.parse(decodedValue);
+        } catch (e) {
+            // bukan JSON
+            cookiess[key] = decodedValue;
+        }
+    }
+
+// console.log(cookiess['roles_temp'])
+
+   let aaa = cookiess['roles_temp'];
+   aaa.forEach(element => {
+        let btn = document.createElement("button");
+        btn.innerHTML = "Masuk sebagai "+element.role_name;
+        btn.onclick = function(){
+            document.cookie = "id_pengguna="+element.id_pengguna;
+            document.cookie = "jabatan="+element.jabatan;
+            document.cookie = "role_name="+element.role_name;
+            document.cookie = "islogin="+true;
+            document.cookie = "nama="+element.nama;
+            document.cookie = "email="+element.email;
+            window.location.href = "/dashboard";
+        };
+        btn.style.padding = "10px";
+        btn.style.margin = "10px";
+        
+        document.getElementById("status_employee").appendChild(btn) ;
+   });
+
+</script>
+
+</html>

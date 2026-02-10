@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CMS Dashboard</title>
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/tree.css">
+</head>
+
+<body>
+    <script src="./js/sidebar.js"></script>
+
+    <div class="sidebar">
+        <h2>CMS Panel</h2>
+        <ul id="panel_menu" class="tree-menu">
+
+        </ul>
+    </div>
+
+
+    <div class="content">
+        <div class="header">
+            <h3>Add Menu2</h3>
+        </div>
+
+        <div class="card">
+            <p>Selamat datang <span id="namapengguna"></span> [ <span id="jabatanpengguna"> </span> ] di CMS Dashboard.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Add Data Menu2</h3><br />
+            <form method="post" action="/api/add_menu2">
+                <table width="100%">
+                    <tr>
+                        <td width="30%" align="left">Name</td>
+                        <td align="right"><input type="text" name="name" style="width: 100%; height: 30px;" required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="30%" align="left">Menu1 ID</td>
+                        <td align="right"><input type="text" name="menuid1" style="width: 100%; height: 30px;" required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="30%" align="left">Role ID</td>
+                        <td align="right"><input type="text" name="role_id" style="width: 100%; height: 30px;" required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="30%" align="left">URL</td>
+                        <td align="right"><input type="text" name="url" style="width: 100%; height: 30px;" required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="30%" align="left"></td>
+                        <td align="left"><input type="submit" value="Simpan" style="padding: 5px;"></td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+
+        <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+        <script src="./js/toggle.js"></script>
+        <script>
+            document.getElementById("namapengguna").innerHTML = `<b>${cookie["nama"]}</b>`;
+            document.getElementById("jabatanpengguna").innerHTML = `<b>${cookie["role_name"]}</b>`;
+        </script>
+
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="./js/menu.js"></script>
+
+</body>
+
+</html>

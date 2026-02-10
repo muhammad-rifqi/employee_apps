@@ -175,12 +175,49 @@ const menu1 = async (req, res) => {
     }
 }
 
+const add_menu1 = async (req, res) => {
+    const sql = await executeQuery("insert into menu1(name,role_id,url)values($1,$2,$3)",[req.body.name,req.body.role_id,req.body.url]);
+    if (sql) {
+        res.redirect("/menu1");
+    } else {
+        res.redirect("/menu1");
+    }
+}
+
+const delete_menu1 = async (req, res) => {
+    const sql = await executeQuery("delete from menu1 where id = $1",[req.params.id]);
+    if (sql) {
+        res.redirect("/menu1");
+    } else {
+        res.redirect("/menu1");
+    }
+}
+
+
 const menu2 = async (req, res) => {
     const sql = await executeQuery("SELECT * FROM menu2 order by id asc");
     if (sql?.length > 0) {
         res.status(200).json({ "success": "true", "data": sql })
     } else {
         res.status(200).json({ "success": "false" })
+    }
+}
+
+const add_menu2 = async (req, res) => {
+    const sql = await executeQuery("insert into menu2(name,menuid1,role_id,url)values($1,$2,$3,$4)",[req.body.name,req.body.menuid1,req.body.role_id,req.body.url]);
+    if (sql) {
+        res.redirect("/menu2");
+    } else {
+        res.redirect("/menu2");
+    }
+}
+
+const delete_menu2 = async (req, res) => {
+    const sql = await executeQuery("delete from menu2 where id = $1",[req.params.id]);
+    if (sql) {
+        res.redirect("/menu2");
+    } else {
+        res.redirect("/menu2");
     }
 }
 
@@ -194,6 +231,23 @@ const menu3 = async (req, res) => {
     }
 }
 
+const add_menu3 = async (req, res) => {
+    const sql = await executeQuery("insert into menu3(name,menuid2,role_id,url)values($1,$2,$3,$4)",[req.body.name,req.body.menuid2,req.body.role_id,req.body.url]);
+    if (sql) {
+        res.redirect("/menu3");
+    } else {
+        res.redirect("/menu3");
+    }
+}
+
+const delete_menu3 = async (req, res) => {
+    const sql = await executeQuery("delete from menu3 where id = $1",[req.params.id]);
+    if (sql) {
+        res.redirect("/menu3");
+    } else {
+        res.redirect("/menu3");
+    }
+}
 
 const menu4 = async (req, res) => {
     const sql = await executeQuery("SELECT * FROM menu4 order by id asc");
@@ -204,6 +258,23 @@ const menu4 = async (req, res) => {
     }
 }
 
+const add_menu4 = async (req, res) => {
+    const sql = await executeQuery("insert into menu4(name,menuid3,role_id,url)values($1,$2,$3,$4)",[req.body.name,req.body.menuid3,req.body.role_id,req.body.url]);
+    if (sql) {
+        res.redirect("/menu4");
+    } else {
+        res.redirect("/menu4");
+    }
+}
+
+const delete_menu4 = async (req, res) => {
+    const sql = await executeQuery("delete from menu4 where id = $1",[req.params.id]);
+    if (sql) {
+        res.redirect("/menu4");
+    } else {
+        res.redirect("/menu4");
+    }
+}
 
 const role_user = async (req, res) => {
     const sql = await executeQuery("SELECT * FROM role_user order by id asc");
@@ -235,8 +306,16 @@ module.exports = {
     roles,
     role_user,
     menu1,
+    add_menu1,
+    delete_menu1,
     menu2,
+    add_menu2,
+    delete_menu2,
     menu3,
+    add_menu3,
+    delete_menu3,
     menu4,
+    add_menu4,
+    delete_menu4,
     do_logout
 };

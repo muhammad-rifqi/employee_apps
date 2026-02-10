@@ -32,6 +32,9 @@
 
         <div class="card">
             <h3>Data Menu1</h3><br />
+            <p>
+                <button onclick="window.location.href='/add-menu1'" >Add Menu1</button>
+            </p><br>
             <table id="tabelMenu1" class="display">
                 <thead>
                     <tr>
@@ -39,6 +42,7 @@
                         <th>Name</th>
                         <th>Role ID</th>
                         <th>URL</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -82,8 +86,16 @@
                         { data: 'name' },
                         { data: 'role_id' },
                         { data: 'url' },
+                        {
+                            data: null,
+                            orderable: false,
+                            searchable: false,
+                            render: function (data, type, row) {
+                                return `<button class="btn-edit" data-id="${row.id}" style="cursor:pointer">Delete</button>`;
+                            }
+                        }
                     ],
-                    pageLength: 5,
+                    pageLength: 10,
                     language: {
                         search: "Cari:",
                         lengthMenu: "Tampilkan _MENU_ data",
@@ -93,6 +105,11 @@
                             previous: "Prev"
                         }
                     }
+                });
+
+                $('#tabelMenu1').on('click', '.btn-edit', function () {
+                    const id = $(this).data('id');
+                    window.location.href="/api/delete_menu1/" + id;
                 });
             });
         </script>

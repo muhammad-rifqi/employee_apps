@@ -32,6 +32,9 @@
 
         <div class="card">
             <h3>Data Menu4</h3><br />
+             <p>
+                <button onclick="window.location.href='/add-menu4'" >Add Menu4</button>
+            </p><br>
             <table id="tabelMenu4" class="display">
                 <thead>
                     <tr>
@@ -40,6 +43,7 @@
                         <th>MenuID3</th>
                         <th>Role ID</th>
                         <th>URL</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -84,6 +88,14 @@
                         { data: 'menuid3' },
                         { data: 'role_id' },
                         { data: 'url' },
+                        {
+                            data: null,
+                            orderable: false,
+                            searchable: false,
+                            render: function (data, type, row) {
+                                return `<button class="btn-edit" data-id="${row.id}" style="cursor:pointer">Delete</button>`;
+                            }
+                        }
                     ],
                     pageLength: 5,
                     language: {
@@ -95,6 +107,10 @@
                             previous: "Prev"
                         }
                     }
+                });
+                $('#tabelMenu4').on('click', '.btn-edit', function () {
+                    const id = $(this).data('id');
+                    window.location.href="/api/delete_menu4/" + id;
                 });
             });
         </script>

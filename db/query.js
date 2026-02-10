@@ -166,6 +166,45 @@ const roles = async (req, res) => {
     }
 }
 
+const menu1 = async (req, res) => {
+    const sql = await executeQuery("SELECT * FROM menu1 order by id asc");
+    if (sql?.length > 0) {
+        res.status(200).json({ "success": "true", "data": sql })
+    } else {
+        res.status(200).json({ "success": "false" })
+    }
+}
+
+const menu2 = async (req, res) => {
+    const sql = await executeQuery("SELECT * FROM menu2 order by id asc");
+    if (sql?.length > 0) {
+        res.status(200).json({ "success": "true", "data": sql })
+    } else {
+        res.status(200).json({ "success": "false" })
+    }
+}
+
+
+const menu3 = async (req, res) => {
+    const sql = await executeQuery("SELECT * FROM menu3 order by id asc");
+    if (sql?.length > 0) {
+        res.status(200).json({ "success": "true", "data": sql })
+    } else {
+        res.status(200).json({ "success": "false" })
+    }
+}
+
+
+const menu4 = async (req, res) => {
+    const sql = await executeQuery("SELECT * FROM menu4 order by id asc");
+    if (sql?.length > 0) {
+        res.status(200).json({ "success": "true", "data": sql })
+    } else {
+        res.status(200).json({ "success": "false" })
+    }
+}
+
+
 const role_user = async (req, res) => {
     const sql = await executeQuery("SELECT * FROM role_user order by id asc");
     if (sql?.length > 0) {
@@ -195,5 +234,9 @@ module.exports = {
     karyawan,
     roles,
     role_user,
+    menu1,
+    menu2,
+    menu3,
+    menu4,
     do_logout
 };

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CMS Dashboard</title>
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/tree.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+</head>
+
+<body>
+    <script src="./js/sidebar.js"></script>
+
+    <div class="sidebar">
+        <h2>CMS Panel</h2>
+        <ul id="panel_menu" class="tree-menu">
+
+        </ul>
+    </div>
+
+
+    <div class="content">
+        <div class="header">
+            <h3>Menu1</h3>
+        </div>
+
+        <div class="card">
+            <p>Selamat datang <span id="namapengguna"></span> [ <span id="jabatanpengguna"> </span> ] di CMS Dashboard.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Data Menu1</h3><br />
+            <table id="tabelMenu1" class="display">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Role ID</th>
+                        <th>URL</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                </tbody>
+            </table>
+        </div>
+
+        <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+        <script src="./js/toggle.js"></script>
+        <script>
+            document.getElementById("namapengguna").innerHTML = `<b>${cookie["nama"]}</b>`;
+            document.getElementById("jabatanpengguna").innerHTML = `<b>${cookie["role_name"]}</b>`;
+        </script>
+
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+        <script src="./js/menu.js"></script>
+        <script>
+            $(document).ready(function () {
+                $('#tabelMenu1').DataTable({
+                    processing: true,
+                    ajax: {
+                        url: '/api/menu1',
+                        type: 'GET',
+                        headers: {
+                            'Authorization': 'Bearer ' + cookie["access_token"]
+                        },
+                        dataSrc: function (json) {
+                            return json.data;
+                        },
+                        error: function (xhr) {
+                            if (xhr.status === 401 || xhr.status === 403) {
+                                alert('Token expired, silakan login ulang');
+                                window.location.href = '/logout';
+                            }
+                        }
+                    },
+                    columns: [
+                        { data: 'id' },
+                        { data: 'name' },
+                        { data: 'role_id' },
+                        { data: 'url' },
+                    ],
+                    pageLength: 5,
+                    language: {
+                        search: "Cari:",
+                        lengthMenu: "Tampilkan _MENU_ data",
+                        info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+                        paginate: {
+                            next: "Next",
+                            previous: "Prev"
+                        }
+                    }
+                });
+            });
+        </script>
+
+</body>
+
+</html>

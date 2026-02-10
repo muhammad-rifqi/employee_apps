@@ -22,7 +22,7 @@
 
     <div class="content">
         <div class="header">
-            <h3>Role User</h3>
+            <h3>Menu4</h3>
         </div>
 
         <div class="card">
@@ -31,13 +31,15 @@
         </div>
 
         <div class="card">
-            <h3>Data Role User</h3><br />
-            <table id="tabelRoleUser" class="display">
+            <h3>Data Menu4</h3><br />
+            <table id="tabelMenu4" class="display">
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>User ID</th>
+                        <th>Name</th>
+                        <th>MenuID3</th>
                         <th>Role ID</th>
+                        <th>URL</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -58,10 +60,10 @@
         <script src="./js/menu.js"></script>
         <script>
             $(document).ready(function () {
-                $('#tabelRoleUser').DataTable({
+                $('#tabelMenu4').DataTable({
                     processing: true,
                     ajax: {
-                        url: '/api/role_user',
+                        url: '/api/menu4',
                         type: 'GET',
                         headers: {
                             'Authorization': 'Bearer ' + cookie["access_token"]
@@ -78,8 +80,10 @@
                     },
                     columns: [
                         { data: 'id' },
-                        { data: 'users_id' },
+                        { data: 'name' },
+                        { data: 'menuid3' },
                         { data: 'role_id' },
+                        { data: 'url' },
                     ],
                     pageLength: 5,
                     language: {

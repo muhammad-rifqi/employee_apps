@@ -63,6 +63,42 @@ app.get('/role_user', (req, res) => {
     }
 })
 
+app.get('/menu1', (req, res) => {
+    const successlogin = req.cookies.islogin;
+    if (successlogin != "" || email != undefined) {
+        res.sendFile(path.resolve('./views/menu1.html'));
+    } else {
+        res.redirect('/');
+    }
+})
+
+app.get('/menu2', (req, res) => {
+    const successlogin = req.cookies.islogin;
+    if (successlogin != "" || email != undefined) {
+        res.sendFile(path.resolve('./views/menu2.html'));
+    } else {
+        res.redirect('/');
+    }
+})
+
+app.get('/menu3', (req, res) => {
+    const successlogin = req.cookies.islogin;
+    if (successlogin != "" || email != undefined) {
+        res.sendFile(path.resolve('./views/menu3.html'));
+    } else {
+        res.redirect('/');
+    }
+})
+
+app.get('/menu4', (req, res) => {
+    const successlogin = req.cookies.islogin;
+    if (successlogin != "" || email != undefined) {
+        res.sendFile(path.resolve('./views/menu4.html'));
+    } else {
+        res.redirect('/');
+    }
+})
+
 app.post('/api/login', db.do_login);
 
 function auth(req, res, next) {
@@ -92,6 +128,14 @@ app.get('/api/karyawan', auth, db.karyawan);
 app.get('/api/roles', auth, db.roles);
 
 app.get('/api/role_user', auth, db.role_user);
+
+app.get('/api/menu1', auth, db.menu1);
+
+app.get('/api/menu2', auth, db.menu2);
+
+app.get('/api/menu3', auth, db.menu3);
+
+app.get('/api/menu4', auth, db.menu4);
 
 app.get('/logout', db.do_logout);
 

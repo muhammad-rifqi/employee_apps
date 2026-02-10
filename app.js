@@ -72,10 +72,28 @@ app.get('/menu1', (req, res) => {
     }
 })
 
+app.get('/add-menu1', (req, res) => {
+    const successlogin = req.cookies.islogin;
+    if (successlogin != "" || email != undefined) {
+        res.sendFile(path.resolve('./views/add_menu1.html'));
+    } else {
+        res.redirect('/');
+    }
+})
+
 app.get('/menu2', (req, res) => {
     const successlogin = req.cookies.islogin;
     if (successlogin != "" || email != undefined) {
         res.sendFile(path.resolve('./views/menu2.html'));
+    } else {
+        res.redirect('/');
+    }
+})
+
+app.get('/add-menu2', (req, res) => {
+    const successlogin = req.cookies.islogin;
+    if (successlogin != "" || email != undefined) {
+        res.sendFile(path.resolve('./views/add_menu2.html'));
     } else {
         res.redirect('/');
     }
@@ -90,10 +108,28 @@ app.get('/menu3', (req, res) => {
     }
 })
 
+app.get('/add-menu3', (req, res) => {
+    const successlogin = req.cookies.islogin;
+    if (successlogin != "" || email != undefined) {
+        res.sendFile(path.resolve('./views/add_menu3.html'));
+    } else {
+        res.redirect('/');
+    }
+})
+
 app.get('/menu4', (req, res) => {
     const successlogin = req.cookies.islogin;
     if (successlogin != "" || email != undefined) {
         res.sendFile(path.resolve('./views/menu4.html'));
+    } else {
+        res.redirect('/');
+    }
+})
+
+app.get('/add-menu4', (req, res) => {
+    const successlogin = req.cookies.islogin;
+    if (successlogin != "" || email != undefined) {
+        res.sendFile(path.resolve('./views/add_menu4.html'));
     } else {
         res.redirect('/');
     }
@@ -131,11 +167,28 @@ app.get('/api/role_user', auth, db.role_user);
 
 app.get('/api/menu1', auth, db.menu1);
 
+app.post('/api/add_menu1', db.add_menu1);
+
+app.get('/api/delete_menu1/:id', db.delete_menu1);
+
 app.get('/api/menu2', auth, db.menu2);
+
+app.post('/api/add_menu2', db.add_menu2);
+
+app.get('/api/delete_menu2/:id', db.delete_menu2);
 
 app.get('/api/menu3', auth, db.menu3);
 
+app.post('/api/add_menu3', db.add_menu3);
+
+app.get('/api/delete_menu3/:id', db.delete_menu3);
+
 app.get('/api/menu4', auth, db.menu4);
+
+app.post('/api/add_menu4', db.add_menu4);
+
+app.get('/api/delete_menu4/:id', db.delete_menu4);
+
 
 app.get('/logout', db.do_logout);
 
